@@ -13,6 +13,7 @@ class MiniGame extends Model
 
     protected $fillable = [
         'user_id',
+        'topic_id',
         'game_template_id',
         'title',
         'description',
@@ -32,6 +33,11 @@ class MiniGame extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function topic(): BelongsTo
+    {
+        return $this->belongsTo(Topic::class);
     }
 
     public function gameTemplate(): BelongsTo
